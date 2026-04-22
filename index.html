@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FreshMart — Your Neighbourhood Supermarket</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">🌿 Fresh<span>Mart</span></div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+      <li><a onclick="showPage('shop')" id="nav-shop">Shop</a></li>
+      <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-icon login-btn" onclick="showPage('login')">👤 Login</button>
+      <button class="btn-icon" onclick="showPage('cart')">
+        🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="showPage('home');closeMenu()">🏠 Home</a>
+  <a onclick="showPage('shop');closeMenu()">🛍 Shop</a>
+  <a onclick="showPage('about');closeMenu()">ℹ️ About Us</a>
+  <a onclick="showPage('contact');closeMenu()">📞 Contact</a>
+  <div class="mobile-divider"></div>
+  <div class="mobile-actions">
+    <button class="btn btn-outline" onclick="showPage('login');closeMenu()">👤 Login</button>
+    <button class="btn btn-primary" onclick="showPage('cart');closeMenu()">🛒 Cart <span id="cart-count-m" class="cart-badge">0</span></button>
+  </div>
+</div>
+
+<!-- ======================================================
+     HOME PAGE
+====================================================== -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">🌿 Fresh &amp; Organic Since 2010</div>
+        <h1>Your Daily <em>Fresh</em> Picks, Delivered Fast</h1>
+        <p class="hero-desc">Shop from 10,000+ products — farm-fresh produce, pantry staples, dairy, bakery &amp; more. Quality you can taste. Prices you'll love.</p>
+        <div class="hero-actions">
+          <button class="btn btn-amber btn-lg" onclick="showPage('shop')">🛍 Shop Now</button>
+          <button class="btn btn-ghost btn-lg" onclick="showPage('about')">Learn More →</button>
+        </div>
+        <div class="hero-pills">
+          <div class="hero-pill">🚚 2-Hour Delivery</div>
+          <div class="hero-pill">↩ Easy Returns</div>
+          <div class="hero-pill">🔒 Secure Payment</div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-cards-row">
+          <div class="hero-card">
+            <div class="icon">🥦</div>
+            <h3>Fresh Produce</h3>
+            <p>Daily farm deliveries</p>
+          </div>
+          <div class="hero-card">
+            <div class="icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Within 2 hours</p>
+          </div>
+        </div>
+        <div class="hero-cards-row">
+          <div class="hero-card">
+            <div class="icon">💳</div>
+            <h3>Easy Payment</h3>
+            <p>Multiple options</p>
+          </div>
+          <div class="hero-card">
+            <div class="icon">🏷</div>
+            <h3>Best Prices</h3>
+            <p>Daily deals &amp; offers</p>
+          </div>
+        </div>
+        <div class="hero-card hero-card-wide">
+          <div class="icon">⭐</div>
+          <div>
+            <h3>4.9 / 5 Rating</h3>
+            <p>Trusted by 50,000+ happy customers across Tamil Nadu</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-eyebrow">Browse</span>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-sub">Everything you need, all in one place</p>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card" onclick="showPage('shop')">
+        <span class="icon">🥬</span>
+        <span>Vegetables</span>
+        <span class="count">4 items</span>
+      </div>
+      <div class="cat-card" onclick="showPage('shop')">
+        <span class="icon">🍎</span>
+        <span>Fruits</span>
+        <span class="count">4 items</span>
+      </div>
+      <div class="cat-card" onclick="showPage('shop')">
+        <span class="icon">🥛</span>
+        <span>Dairy</span>
+        <span class="count">4 items</span>
+      </div>
+      <div class="cat-card" onclick="showPage('shop')">
+        <span class="icon">🍞</span>
+        <span>Bakery</span>
+        <span class="count">2 items</span>
+      </div>
+      <div class="cat-card" onclick="showPage('shop')">
+        <span class="icon">🍗</span>
+        <span>Meat</span>
+        <span class="count">2 items</span>
+      </div>
+      <div class="cat-card" onclick="showPage('shop')">
+        <span class="icon">🥫</span>
+        <span>Pantry</span>
+        <span class="count">4 items</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deals Banner -->
+  <div class="deals-section">
+    <div class="deals-banner">
+      <div class="deals-banner-text">
+        <h2>🏷 Today's Deals — Up to 40% Off!</h2>
+        <p>Limited-time offers on fresh produce, dairy &amp; packaged goods. Don't miss the biggest savings of the week.</p>
+        <div class="deals-banner-actions">
+          <button class="btn btn-amber" onclick="showPage('shop')">View All Deals</button>
+          <button class="btn btn-outline" onclick="showPage('shop')">Browse Sale Items</button>
+        </div>
+      </div>
+      <div class="deals-emoji">🛒</div>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header section-header-row">
+      <div>
+        <span class="section-eyebrow">Handpicked</span>
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-sub">Our customers' favourites this week</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="showPage('shop')">View All →</button>
+    </div>
+    <div class="products-grid" id="home-products"></div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-section">
+    <div class="why-inner">
+      <div class="why-header">
+        <h2>Why Choose FreshMart?</h2>
+        <p>We're committed to your satisfaction at every step</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">🌿</div>
+          <h4>100% Organic</h4>
+          <p>Certified fresh produce sourced directly from trusted farms across India</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🚀</div>
+          <h4>Express Delivery</h4>
+          <p>Same-day delivery for orders placed before 3 PM. Free over ₹499</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">↩</div>
+          <h4>Easy Returns</h4>
+          <p>Not happy? Return within 24 hours, no questions asked, full refund</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔒</div>
+          <h4>Secure Payments</h4>
+          <p>All transactions are encrypted. Pay with UPI, cards, or cash on delivery</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="testimonials-inner">
+      <div class="section-header" style="text-align:center">
+        <span class="section-eyebrow">Reviews</span>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-sub">Over 50,000 happy families trust FreshMart</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>The vegetables are always incredibly fresh and the delivery is super fast. I've been ordering every week for 2 years and never been disappointed!</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--g50)">👩</div>
+            <div>
+              <h5>Meera Krishnan</h5>
+              <span>Regular Customer, Madurai</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>Love the variety and how affordable everything is. The Alphonso mangoes this season were absolutely divine. FreshMart is my go-to supermarket now.</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--a50)">👨</div>
+            <div>
+              <h5>Arjun Ramesh</h5>
+              <span>Customer since 2021</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>The customer service is outstanding. When my order had a missing item, they refunded instantly and sent a replacement the same day. Truly trustworthy!</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#EEF0FB">👩‍💼</div>
+            <div>
+              <h5>Lakshmi Subramaniam</h5>
+              <span>Premium Member</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end home -->
+
+<!-- ======================================================
+     SHOP PAGE
+====================================================== -->
+<div class="page" id="page-shop">
+  <div class="shop-header">
+    <div class="shop-header-inner">
+      <h1>Our Products</h1>
+      <p>Fresh, quality groceries — all in one place</p>
+    </div>
+  </div>
+
+  <div class="shop-layout">
+    <!-- Filter Toggle (mobile) -->
+    <button class="btn btn-outline filter-toggle" onclick="toggleSidebar()">⚙ Filters &amp; Categories</button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">Filters</div>
+
+      <div class="filter-section">
+        <h4>Category</h4>
+        <label class="filter-label"><input type="checkbox" checked onchange="filterProducts()"> Vegetables <span class="cat-count">4</span></label>
+        <label class="filter-label"><input type="checkbox" checked onchange="filterProducts()"> Fruits <span class="cat-count">4</span></label>
+        <label class="filter-label"><input type="checkbox" checked onchange="filterProducts()"> Dairy <span class="cat-count">4</span></label>
+        <label class="filter-label"><input type="checkbox" checked onchange="filterProducts()"> Bakery <span class="cat-count">2</span></label>
+        <label class="filter-label"><input type="checkbox" checked onchange="filterProducts()"> Meat <span class="cat-count">2</span></label>
+        <label class="filter-label"><input type="checkbox" checked onchange="filterProducts()"> Pantry <span class="cat-count">4</span></label>
+      </div>
+
+      <div class="filter-section">
+        <h4>Max Price</h4>
+        <input type="range" class="price-range" min="10" max="500" value="500" id="price-slider"
+               oninput="document.getElementById('price-val').textContent='₹'+this.value; filterProducts()">
+        <div class="price-labels"><span>₹10</span><span id="price-val">₹500</span></div>
+      </div>
+
+      <div class="filter-section">
+        <h4>Availability</h4>
+        <label class="filter-label"><input type="checkbox" onchange="filterProducts()"> On Sale only</label>
+        <label class="filter-label"><input type="checkbox" onchange="filterProducts()"> In Stock</label>
+      </div>
+
+      <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center" onclick="resetFilters()">✕ Reset Filters</button>
+    </aside>
+
+    <!-- Product area -->
+    <div>
+      <div class="sort-bar">
+        <div class="sort-bar-left">Showing <strong id="product-count">20</strong> products</div>
+        <div class="sort-bar-right">
+          <label>Sort by:</label>
+          <select onchange="sortProducts(this.value)">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="shop-products"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     CART PAGE
+====================================================== -->
+<div class="page" id="page-cart">
+  <div class="cart-hero">
+    <div class="cart-hero-inner">
+      <h1>Your Cart</h1>
+      <p style="color:var(--gr400);font-size:.9rem;margin-top:.25rem" id="cart-subtitle">0 items</p>
+    </div>
+  </div>
+  <div class="cart-layout">
+    <div id="cart-items-container"></div>
+
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="free-delivery-note" id="delivery-note">🚚 Add ₹<span id="delivery-needed">499</span> more for FREE delivery</div>
+      <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">₹0.00</span></div>
+      <div class="summary-row"><span>Delivery</span><span id="sum-delivery">₹40.00</span></div>
+      <div class="summary-row"><span>Discount</span><span id="sum-discount" style="color:var(--r400)">−₹0.00</span></div>
+      <div class="summary-row total"><span>Total</span><span id="sum-total">₹40.00</span></div>
+
+      <div class="coupon-row">
+        <input type="text" placeholder="Coupon code" id="coupon-input">
+        <button class="btn btn-outline btn-sm" onclick="applyCoupon()">Apply</button>
+      </div>
+      <p style="font-size:.72rem;color:var(--gr400);margin-bottom:1rem">Try: <strong>FRESH10</strong> (10% off) or <strong>SAVE50</strong> (₹50 off)</p>
+
+      <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center" onclick="checkout()">Proceed to Checkout →</button>
+      <button class="btn" style="width:100%;justify-content:center;margin-top:.75rem;color:var(--gr600)" onclick="showPage('shop')">← Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     LOGIN PAGE
+====================================================== -->
+<div class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo" style="justify-content:center;font-size:1.7rem">🌿 Fresh<span>Mart</span></div>
+        <p>Welcome back! Sign in to your account</p>
+      </div>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</div>
+        <div class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Register</div>
+      </div>
+
+      <div id="login-form">
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
+          <label style="font-size:.82rem;color:var(--gr600);display:flex;align-items:center;gap:.4rem;cursor:pointer">
+            <input type="checkbox" style="accent-color:var(--g600)"> Remember me
+          </label>
+          <a style="font-size:.82rem;color:var(--g600);cursor:pointer">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:.9rem" onclick="loginSuccess()">Sign In →</button>
+
+        <div class="auth-divider"><span>or continue with</span></div>
+        <div class="social-btns">
+          <button class="social-btn">G Google</button>
+          <button class="social-btn">f Facebook</button>
+        </div>
+      </div>
+
+      <div id="register-form" style="display:none">
+        <div class="form-2col">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone number</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Create a strong password">
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:.9rem" onclick="loginSuccess()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     ABOUT PAGE
+====================================================== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <h1>About FreshMart</h1>
+    <p>Bringing the freshest produce and finest groceries to families across Tamil Nadu since 2010. Quality, trust, and value — every single day.</p>
+  </div>
+
+  <section class="section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">10K+</div>
+        <p>Products Available</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">50K+</div>
+        <p>Happy Customers</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15+</div>
+        <p>Years of Service</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4.9★</div>
+        <p>Average Rating</p>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-eyebrow">Our Story</span>
+        <h2>From a Small Shop to a Trusted Name</h2>
+        <p>FreshMart started as a small neighbourhood grocery store in 2010, founded by the Sharma family with one simple belief: everyone deserves access to fresh, quality food at fair prices.</p>
+        <p>Over the years, we've grown into one of Tamil Nadu's most trusted supermarkets — but our values have never changed. Community first, quality always, and a smile with every visit.</p>
+        <p>We partner directly with local farmers and certified organic producers to bring you the freshest produce while supporting sustainable agriculture and local livelihoods.</p>
+        <button class="btn btn-primary" style="margin-top:1rem" onclick="showPage('shop')">Shop Now →</button>
+      </div>
+      <div class="about-visual">
+        <div class="big-icon">🏪</div>
+        <h3>Est. 2010</h3>
+        <p>Serving the community with love for over a decade</p>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <span class="section-eyebrow">What We Stand For</span>
+      <h2 class="section-title">Our Values</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🌱</div>
+        <h4>Sustainability</h4>
+        <p>We use eco-friendly packaging and partner only with farms that practice responsible agriculture.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <h4>Community</h4>
+        <p>We actively support local farmers and donate 1% of profits to food security programs in Tamil Nadu.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">✅</div>
+        <h4>Quality First</h4>
+        <p>Every product is quality-checked before it reaches the shelf. We settle for nothing less than the best.</p>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <span class="section-eyebrow">The People Behind FreshMart</span>
+      <h2 class="section-title">Meet Our Team</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar" style="background:var(--g50)">👨</div>
+        <h4>Rajesh Sharma</h4>
+        <div class="role">Founder &amp; CEO</div>
+        <p class="bio">With 20+ years in the food industry, Rajesh built FreshMart from a single store into a regional brand.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar" style="background:var(--a50)">👩</div>
+        <h4>Priya Sharma</h4>
+        <div class="role">Co-Founder &amp; Operations Head</div>
+        <p class="bio">Priya oversees day-to-day operations, ensuring every order is fulfilled with care and precision.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar" style="background:#EEF0FB">👨‍💼</div>
+        <h4>Arjun Nair</h4>
+        <div class="role">Head of Procurement</div>
+        <p class="bio">Arjun manages our supplier network, maintaining the freshness and affordability of every product.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================================================
+     CONTACT PAGE
+====================================================== -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <h1>Get in Touch</h1>
+    <p>Questions about your order, our products, or anything else? We're happy to help!</p>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h2>We'd Love to Hear From You</h2>
+      <p>Whether you have a question about our products, need help with an order, or just want to say hello — our team is always here for you.</p>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>123 Market Street, Anna Nagar<br>Madurai, Tamil Nadu 625020</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <p>+91 98765 43210</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉</div>
+        <div>
+          <h4>Email</h4>
+          <p>hello@freshmart.in</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <h4>Store Hours</h4>
+          <p>Mon–Sat: 7:00 AM – 10:00 PM<br>Sunday: 8:00 AM – 9:00 PM</p>
+        </div>
+      </div>
+
+      <div class="contact-alert">
+        <h4>🚚 Order Support Helpline</h4>
+        <p>Call <strong>1800-FRESHMART</strong> (toll-free) for order-related queries, available 24/7 every day of the year.</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send us a Message</h3>
+      <div class="form-2col-contact">
+        <div class="form-group">
+          <label>First name</label>
+          <input type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label>Last name</label>
+          <input type="text" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="How can we help?">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Write your message here..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:.9rem" onclick="sendMessage()">Send Message ✉</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo" style="color:white">🌿 Fresh<span>Mart</span></div>
+      <p>Your trusted neighbourhood supermarket, bringing fresh produce and quality groceries to your doorstep since 2010.</p>
+      <div class="footer-newsletter">
+        <p>Get weekly deals &amp; offers in your inbox</p>
+        <div class="footer-newsletter-row">
+          <input type="email" placeholder="Enter your email">
+          <button onclick="showToast('✅ You\'re subscribed!')">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('shop')">Shop</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+        <li><a onclick="showPage('login')">My Account</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <ul>
+        <li><a onclick="showPage('shop')">🥬 Vegetables</a></li>
+        <li><a onclick="showPage('shop')">🍎 Fruits</a></li>
+        <li><a onclick="showPage('shop')">🥛 Dairy</a></li>
+        <li><a onclick="showPage('shop')">🍞 Bakery</a></li>
+        <li><a onclick="showPage('shop')">🥫 Pantry</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Help &amp; Info</h4>
+      <ul>
+        <li><a>FAQs</a></li>
+        <li><a>Track Order</a></li>
+        <li><a>Returns Policy</a></li>
+        <li><a>Delivery Info</a></li>
+        <li><a>Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 FreshMart. All rights reserved. Made with 💚 in Tamil Nadu</span>
+    <div class="footer-badges">
+      <span class="footer-badge">🔒 SSL Secured</span>
+      <span class="footer-badge">✅ FSSAI Certified</span>
+      <span class="footer-badge">🌿 Organic</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
